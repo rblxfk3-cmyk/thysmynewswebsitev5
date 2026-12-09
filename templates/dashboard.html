@@ -1,0 +1,68 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THYSMY News Intelligence · V5</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-gold">THYSMY · V5</span>
+      <h1>Ruang Kerja Fundamental XAUUSD</h1>
+    </div>
+    <div class="meta-bar">
+      <span id="clock-myt">{{ now_myt }}</span>
+      <span class="pill-session">{{ session.label }} · Volatiliti {{ session.volatility_hint }}</span>
+    </div>
+  </header>
+
+  <main class="grid-layout">
+    <!-- Panel Kiri: Kalendar Ekonomi MYT + Bias -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Kalendar Ekonomi (MYT)</h2>
+        <select id="impact-filter" aria-label="Tapis Impak">
+          <option value="ALL">Semua Impak</option>
+          <option value="HIGH">High Impact Sahaja</option>
+          <option value="MEDIUM">Medium Impact</option>
+        </select>
+      </div>
+      <div id="calendar-list" class="list-stack">Memuatkan kalendar...</div>
+    </section>
+
+    <!-- Panel Tengah: Breaking News GDELT + Kategori BM -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Aliran Berita Global (GDELT)</h2>
+        <span id="news-source-tag" class="muted">Masa Dikesan (MYT)</span>
+      </div>
+      <div id="news-list" class="list-stack">Memuatkan berita...</div>
+    </section>
+
+    <!-- Panel Kanan: Kalkulator Kos & Tanya THYSMY -->
+    <aside class="side-stack">
+      <section class="card">
+        <h2>Kalkulator Kos & Break-Even XAUUSD</h2>
+        <div class="form-grid">
+          <label>Lot Size <input id="calc-lot" type="number" step="0.01" value="0.10" /></label>
+          <label>Spread (pips) <input id="calc-spread" type="number" step="0.1" value="18" /></label>
+          <label>Komisen ($/lot) <input id="calc-comm" type="number" step="0.5" value="7" /></label>
+        </div>
+        <p id="calc-output" class="highlight-box">Kos Anggaran: $2.50 | Break-Even: 2.5 pips</p>
+      </section>
+
+      <section class="card">
+        <h2>Tanya THYSMY (Pembantu BM)</h2>
+        <textarea id="ai-question" rows="3" placeholder="Contoh: Apakah kesan jika Core CPI lebih tinggi daripada jangkaan?"></textarea>
+        <button id="btn-ask-ai" type="button" class="btn-primary">Analisis Snapshot Semasa</button>
+        <pre id="ai-answer" class="ai-box">Sedia menganalisis berdasarkan snapshot pasaran semasa.</pre>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/static/workspace.js" defer></script>
+</body>
+</html>
