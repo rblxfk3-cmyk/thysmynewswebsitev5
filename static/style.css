@@ -1,0 +1,33 @@
+/* static/styles.css */
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --text: #1b1d21;
+  --muted: #646b75;
+  --gold: #b8860b;
+  --gold-soft: #fdf6e4;
+  --border: #e5e2da;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand h1 { font-size: 1.15rem; }
+.badge-gold { background: var(--gold); color: #fff; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 6px; }
+.pill-session { background: var(--gold-soft); color: var(--gold); border: 1px solid #ecd9a3; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.grid-layout { display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr; gap: 1rem; padding: 1.25rem; max-width: 1440px; margin: 0 auto; }
+@media (max-width: 1024px) { .grid-layout { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; }
+.card h2 { font-size: 1rem; margin-bottom: 0.5rem; }
+.side-stack, .list-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+.item-row { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; background: #fcfbf9; }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
+label { font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; }
+input, select, textarea { border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; font-size: 0.9rem; width: 100%; }
+.btn-primary { background: var(--gold); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; width: 100%; }
+.highlight-box, .ai-box { background: var(--gold-soft); border: 1px solid #ecd9a3; border-radius: 8px; padding: 0.75rem; font-size: 0.85rem; white-space: pre-wrap; margin-top: 0.6rem; }
+.muted { color: var(--muted); font-size: 0.8rem; }
